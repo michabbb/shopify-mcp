@@ -164,7 +164,7 @@ shopify-mcp --clientId=<ID> --clientSecret=<SECRET> --domain=<YOUR_SHOP>.myshopi
 
 **⚠️ Important:** If you see errors about "SHOPIFY_ACCESS_TOKEN environment variable is required" when using command-line arguments, you might have a different package installed. Make sure you're using `shopify-mcp`, not `shopify-mcp-server`.
 
-## Available Tools (31)
+## Available Tools (48)
 
 ### Pagination, Sorting & Filtering
 
@@ -499,6 +499,25 @@ All list query tools (`get-products`, `get-customers`, `get-orders`, `get-custom
      - `id` (string, required): GID of the resource
      - `tags` (array of strings, required): Tags to add or remove
      - `action` (string, required): `"add"` or `"remove"`
+
+### Webhook Management (4 tools)
+
+1. **`get-webhook-subscriptions`**
+   - List webhook subscriptions of the calling app (Shopify returns only subscriptions owned by the app whose token is used)
+   - Inputs: `first` (default 50, max 250), `after` (cursor), `topics` (e.g. `["ORDERS_CREATE"]`), `uri`
+
+2. **`create-webhook-subscription`**
+   - Create a subscription via `webhookSubscriptionCreate`
+   - Inputs: `topic` (WebhookSubscriptionTopic, e.g. `ORDERS_CREATE`), `uri` (HTTPS URL, `pubsub://project:topic` or EventBridge ARN), optional `format` (`JSON`/`XML`), `includeFields`, `metafieldNamespaces`, `filter`
+   - The app needs the read scope of the topic (e.g. `read_orders` for `ORDERS_CREATE`)
+
+3. **`update-webhook-subscription`**
+   - Update an existing subscription via `webhookSubscriptionUpdate`
+   - Inputs: `id` plus any of `uri`, `format`, `includeFields`, `metafieldNamespaces`, `filter`
+
+4. **`delete-webhook-subscription`**
+   - Delete a subscription via `webhookSubscriptionDelete`
+   - Inputs: `id`
 
 ### Order Query Filter Reference
 

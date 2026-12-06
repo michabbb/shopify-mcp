@@ -60,6 +60,12 @@ import { getInventoryItems } from "./getInventoryItems.js";
 import { getPriceLists } from "./getPriceLists.js";
 import { getProductVariantsDetailed } from "./getProductVariantsDetailed.js";
 
+// Webhook tools
+import { getWebhookSubscriptions } from "./getWebhookSubscriptions.js";
+import { createWebhookSubscription } from "./createWebhookSubscription.js";
+import { updateWebhookSubscription } from "./updateWebhookSubscription.js";
+import { deleteWebhookSubscription } from "./deleteWebhookSubscription.js";
+
 export const tools: ShopifyTool[] = [
   // Products (8)
   getProducts,
@@ -113,4 +119,9 @@ export const tools: ShopifyTool[] = [
   getInventoryItems,
   getPriceLists,
   getProductVariantsDetailed,
+  // Webhooks (4)
+  getWebhookSubscriptions,
+  createWebhookSubscription,
+  updateWebhookSubscription,
+  deleteWebhookSubscription,
 ];
